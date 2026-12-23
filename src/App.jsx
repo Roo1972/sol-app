@@ -893,7 +893,7 @@ function ShopPage() {
         <p style={{ fontSize: 13, color: M, marginTop: 8 }}>Paperback and Kindle. Join the list below to hear the day it's out.</p>
       </div>
       <div style={{ ...card, marginTop: 16 }}>
-        <div style={label}>COMING DECEMBER 2026</div>
+        <div style={label}>COMING 2027</div>
         {PRODUCTS.map(p => (
           <div key={p.name} style={{ padding: "10px 0", borderBottom: `1px solid ${BD}` }}>
             <div style={{ fontSize: 16, color: W, fontFamily: SERIF }}>{p.name}</div>
