@@ -10,6 +10,7 @@ import { mkdirSync, writeFileSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 import { toEthiopian, ETH_MONTHS, toIFC } from "../src/engine.js"
 import { bankHolidays } from "../src/payday.js"
+import { PAGE_META } from "../src/pagemeta.js"
 
 const OUT = "dist"
 const SITE = "https://sol28.co.uk"
@@ -513,7 +514,7 @@ document.getElementById("coming").innerHTML=ev.map(function(e){var dd=Math.round
   urls.push("/routine")
 }
 
-urls.push("/payday")
+urls.push("/payday", "/today", "/convert", "/history", "/shop", "/certificate")
 
 // ── About
 write("about.html", page({ path: "/about", title: "About Sol — who makes it and why", description: "Sol is a 13-month calendar made by one person in Liverpool: 13 months of 28 days, every date on the same weekday, every year.",
@@ -669,5 +670,17 @@ console.log(`Wrote ${urls.length - 1} pages + sitemap`)
 // so links to these pages work when shared, bookmarked or opened fresh.
 {
   const shell = readFileSync(join(OUT, "index.html"), "utf8")
-  for (const p of ["today", "convert", "birthday", "history", "shop", "waitlist", "privacy", "terms", "payday", "certificate", "ig", "tt", "fb", "x", "yt"]) writeFileSync(join(OUT, `${p}.html`), shell)
+  const attr = t => t.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;")
+  const swap = (h, re, to) => { if (!re.test(h)) throw new Error(`App shell has changed: ${re} not found`); return h.replace(re, () => to) }
+  const withMeta = m => {
+    const t = attr(m.title), d = attr(m.description), u = SITE + m.path
+    let h = swap(shell, /<title>[^<]*<\/title>/, `<title>${t}</title>\n  <link rel="canonical" href="${u}" />`)
+    h = swap(h, /<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${d}" />`)
+    h = swap(h, /<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${t}" />`)
+    h = swap(h, /<meta property="og:description" content="[^"]*" \/>/, `<meta property="og:description" content="${d}" />`)
+    return swap(h, /<meta property="og:url" content="[^"]*" \/>/, `<meta property="og:url" content="${u}" />`)
+  }
+  for (const [id, m] of Object.entries(PAGE_META)) writeFileSync(join(OUT, `${id === "home" ? "today" : id}.html`), withMeta(m))
+  // The home page and the social short links all point search engines at /
+  for (const p of ["index", "ig", "tt", "fb", "x", "yt"]) writeFileSync(join(OUT, `${p}.html`), withMeta(PAGE_META.birthday))
 }

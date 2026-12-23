@@ -1,3 +1,4 @@
+import { PAGE_META } from "./pagemeta.js"
 import React, { useState, useEffect } from 'react'
 import { createPortal } from 'react-dom'
 import { bookDatesFor } from './bookdates.js'
@@ -263,7 +264,6 @@ function PaydayPage() {
   const [rows, setRows] = useState([{ type: "pip", date: "", freq: "28" }])
   const [apStart, setApStart] = useState("")
   const [res, setRes] = useState(null)
-  useEffect(() => { const t = document.title; document.title = "The Payday Calendar: PIP, State Pension and Universal Credit dates — Sol"; return () => { document.title = t } }, [])
   const setRow = (i, patch) => { setRows(rows.map((r, j) => j === i ? { ...r, ...patch } : r)); setRes(null) }
   const hasWage = rows.some(r => r.type === "wage" && r.freq !== "month"), hasUC = rows.some(r => r.type === "uc")
   const fmt = d => d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" })
@@ -1020,7 +1020,6 @@ function CertificatePage() {
   const [dateStr, setDateStr] = useState(/^\d{4}-\d\d-\d\d$/.test(q.get("d") || "") ? q.get("d") : "")
   const [birthTime, setBirthTime] = useState(/^\d\d:\d\d$/.test(q.get("t") || "") ? q.get("t") : "")
   const [name, setName] = useState("")
-  useEffect(() => { const t = document.title; document.title = "Your True Birthday certificate — Sol"; return () => { document.title = t } }, [])
   const d = dateStr ? new Date(dateStr + "T12:00:00") : null
   const ok = d && !isNaN(d) && d <= new Date()
   const CREAM = "#F6F1E4", INK = "#1A1A2E"
@@ -1097,6 +1096,7 @@ export default function App() {
     const onPop = () => { const p = window.location.pathname.replace(/^\/+|\/+$/g, ""); const id = { today: "home", convert: "convert", birthday: "birthday", history: "history", shop: "shop", waitlist: "waitlist", privacy: "privacy", terms: "terms", payday: "payday", certificate: "certificate", "": "birthday" }[p]; if (id) setPage(id) }
     window.addEventListener("popstate", onPop); return () => window.removeEventListener("popstate", onPop)
   }, [])
+  useEffect(() => { document.title = PAGE_META[page].title }, [page])
   const pages = { home: HomePage, convert: ConverterPage, birthday: BirthdayPage, history: HistoryPage, waitlist: WaitlistPage, shop: ShopPage, privacy: PrivacyPage, terms: TermsPage, payday: PaydayPage, certificate: CertificatePage }
   const Page = pages[page]
   const navItems = [
