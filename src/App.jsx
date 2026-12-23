@@ -864,13 +864,13 @@ function ShopPage() {
   return (
     <div>
       <div style={{ textAlign: "center", marginBottom: 20 }}>
-        <div style={tag}>SOL</div>
+        <div style={tag}>SOL28™</div>
         <h1 style={h1}>The Sol Shop</h1>
         <p style={sub}>One poster on sale now, a free certificate, and the book on its way.</p>
       </div>
       <div style={{ ...goldCard, marginTop: 16 }}>
         <img src="/shop/poster.jpg" alt="The Sol Year poster in cream and in navy with gold" loading="lazy" style={{ width: "100%", borderRadius: 8, display: "block", marginBottom: 12 }} />
-        <div style={label}>THE POSTER · £4.99 · ON SALE NOW</div>
+        <div style={label}>SOL28™ POSTER · £4.99 · ON SALE NOW</div>
         <h2 style={{ ...h2, marginBottom: 6 }}>The Sol Year: 13-Month Calendar Poster</h2>
         <p style={{ fontSize: 14, color: T, lineHeight: 1.6 }}>Thirteen months of 28 days, all on one A3 page. Every month starts on a Monday, so the 13th always falls on a Saturday. Friday the 13th can't happen. Includes Year Day and Leap Day. It's undated, so it never goes out of date.</p>
         <p style={{ fontSize: 13, color: M, marginTop: 8, marginBottom: 14 }}>Instant PDF download, both versions: cream for home printing, navy with gold for a print shop. Prints at A4 and A5 too.</p>
@@ -879,7 +879,7 @@ function ShopPage() {
       </div>
       <div style={{ ...card, marginTop: 16 }}>
         <img src="/shop/certificate.jpg" alt="True Birthday certificate, sample" loading="lazy" style={{ width: "100%", borderRadius: 8, display: "block", marginBottom: 12 }} />
-        <div style={label}>PERSONALISED · FREE</div>
+        <div style={label}>SOL28™ CERTIFICATE · PERSONALISED · FREE</div>
         <h2 style={{ ...h2, marginBottom: 6 }}>Your True Birthday Certificate</h2>
         <p style={{ fontSize: 14, color: T, lineHeight: 1.6 }}>An A4 certificate made for one person: their name, the day they were born, and their True Birthday, the Sol date and weekday it falls on every year for life. A gift for anyone who loves history, maths or calendars.</p>
         <p style={{ fontSize: 13, color: M, marginTop: 8 }}>Free. Make it on screen and print it at home.</p>
@@ -903,6 +903,7 @@ function ShopPage() {
         <p style={{ fontSize: 13, color: M, marginTop: 10 }}>Instant PDF downloads, A4, print at home. Join the list below to hear when they are out.</p>
       </div>
       <BirthdaySignup />
+      <p style={{ fontSize: 12, color: M, textAlign: "center", marginTop: 12 }}>SOL28™ is the subject of UK trade mark application UK00004474331.</p>
     </div>
   )
 }
