@@ -54,3 +54,16 @@ test("calendar file lists each payment as an all-day event", () => {
   const ics = toICS(schedule(d(2027, 1, 4), 28, d(2027, 1, 1), 2).map((r) => ({ ...r, name: "PIP" })))
   assert.match(ics, /BEGIN:VCALENDAR/); assert.equal((ics.match(/BEGIN:VEVENT/g) || []).length, 2); assert.match(ics, /DTSTART;VALUE=DATE:20270104/)
 })
+test("Christmas 2026 matches GOV.UK's published table", () => {
+  for (const day of [24, 25, 28]) {
+    for (const k of ["pip", "sp", "aa", "dla", "pc", "ca", "esa", "jsa"]) assert.equal(key(paidOn(d(2026, 12, day), k)), "2026-12-23")
+    assert.equal(key(paidOn(d(2026, 12, day), "uc")), "2026-12-24")
+  }
+  assert.equal(key(paidOn(d(2026, 12, 28), "cb")), "2026-12-24") // HMRC table
+  for (const k of ["pip", "uc", "cb"]) assert.equal(key(paidOn(d(2027, 1, 1), k)), "2026-12-31")
+})
+test("the January long waits quoted in the press notes", () => {
+  const wait = (due, every, k) => schedule(due, every, d(2026, 12, 23), 3, k)[0].toNext
+  assert.equal(wait(d(2026, 12, 28), 28, "pip"), 33); assert.equal(wait(d(2026, 12, 25), 28, "sp"), 30); assert.equal(wait(d(2026, 12, 24), 28, "pip"), 29)
+  assert.equal(wait(d(2027, 1, 1), 28, "pip"), 29); assert.equal(wait(d(2026, 12, 28), "month", "uc"), 35); assert.equal(wait(d(2026, 12, 28), 28, "cb"), 32)
+})

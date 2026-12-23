@@ -279,7 +279,7 @@ function PaydayPage() {
       const t = PAY_TYPES.find(x => x.id === r.type)
       const every = r.type === "wage" ? (r.freq === "month" ? "month" : Number(r.freq)) : t.every
       const name = t.short || t.name
-      const sched = schedule(anchor, every, today, 12, r.type !== "wage")
+      const sched = schedule(anchor, every, today, 12, r.type === "wage" ? false : r.type)
       items.push({ id: r.type, name, every, anchor, sched, doubles: every === 28 ? doubleMonths(sched) : [], runs: every === 28 ? solRuns(sched) : [] })
     })
     if (!items.length) return
@@ -323,7 +323,7 @@ function PaydayPage() {
             </>)}
             <label style={{ ...label, marginTop: 12 }} htmlFor={`pd${i}`}>DATE OF YOUR LAST PAYMENT</label>
             <input id={`pd${i}`} type="date" value={r.date} onChange={e => setRow(i, { date: e.target.value })} style={input} />
-            {r.type === "uc" && <p style={{ ...small, marginTop: 6 }}>Use your usual payment date. If the last one came early for a weekend or bank holiday, enter the date it was due.</p>}
+            {r.type !== "wage" && <p style={{ ...small, marginTop: 6 }}><strong style={{ color: T }}>Paid early for Christmas or a bank holiday?</strong> Enter the date it was due, not the day it arrived. For example, money that came on 23 December may have been due on the 24th, 25th or 28th.</p>}
             {rows.length > 1 && <button onClick={() => { setRows(rows.filter((_, j) => j !== i)); setRes(null) }} style={{ background: "none", border: "none", color: M, fontSize: 13, textDecoration: "underline", cursor: "pointer", marginTop: 8, padding: 0 }}>Remove</button>}
           </div>
         ))}
@@ -389,10 +389,10 @@ function PaydayPage() {
         <h2 style={h2}>How this works</h2>
         <p style={small}>A planning tool, not benefits advice. Your award letter and your Universal Credit journal are the authority; if they disagree with this page, they are right.</p>
         <p style={{ ...small, marginTop: 8 }}><strong style={{ color: T }}>How often:</strong> PIP, State Pension, Attendance Allowance, DLA and Pension Credit are usually paid every 4 weeks; ESA and Jobseeker's Allowance every 2 weeks; Universal Credit every month ({src("how", "GOV.UK")}).</p>
-        <p style={{ ...small, marginTop: 8 }}><strong style={{ color: T }}>Early payments:</strong> if a payment date falls on a weekend or bank holiday, you're usually paid on the working day before ({src("how", "GOV.UK")}). This page uses bank holidays for England and Wales. Wages are shown on their due date, because employers differ.</p>
+        <p style={{ ...small, marginTop: 8 }}><strong style={{ color: T }}>Early payments:</strong> if a payment date falls on a weekend or bank holiday, you're usually paid on the working day before ({src("how", "GOV.UK")}). Christmas 2026 is different: most DWP benefits due on 24, 25 or 28 December are paid on 23 December, and Universal Credit on 24 December. This page uses bank holidays for England and Wales. Wages are shown on their due date, because employers differ.</p>
         <p style={{ ...small, marginTop: 8 }}><strong style={{ color: T }}>Child Benefit</strong> can follow different bank holiday dates: check {src("cb", "HMRC's table")}. <strong style={{ color: T }}>Universal Credit on the 29th, 30th or 31st:</strong> check your journal for short months.</p>
         <p style={{ ...small, marginTop: 8 }}><strong style={{ color: T }}>Scotland:</strong> PIP has been replaced by Adult Disability Payment, and some bank holidays differ. <strong style={{ color: T }}>Northern Ireland:</strong> Universal Credit is usually paid twice a month, and bank holidays differ.</p>
-        <p style={{ ...small, marginTop: 8 }}>For help with a claim, contact <a href="https://www.citizensadvice.org.uk/benefits/" target="_blank" rel="noopener" style={{ color: G }}>Citizens Advice</a> or <a href="https://www.turn2us.org.uk/" target="_blank" rel="noopener" style={{ color: G }}>Turn2us</a>. Rules checked against GOV.UK on 12 November 2026.</p>
+        <p style={{ ...small, marginTop: 8 }}>For help with a claim, contact <a href="https://www.citizensadvice.org.uk/benefits/" target="_blank" rel="noopener" style={{ color: G }}>Citizens Advice</a> or <a href="https://www.turn2us.org.uk/" target="_blank" rel="noopener" style={{ color: G }}>Turn2us</a>. Rules checked against GOV.UK on 23 December 2026.</p>
       </div>
       <div style={{ ...card, textAlign: "center" }} className="no-print">
         <p style={{ fontSize: 15, color: T, lineHeight: 1.6 }}>Sol is a calendar of 13 months, each exactly four weeks. The benefits system already pays by it.</p>

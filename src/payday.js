@@ -36,7 +36,16 @@ const bhCache = {}
 const isBankHoliday = (d) => { const y = d.getFullYear(); return (bhCache[y] ||= bankHolidays(y)).includes(key(d)) }
 const isWorkingDay = (d) => d.getDay() !== 0 && d.getDay() !== 6 && !isBankHoliday(d)
 // The day the money actually arrives: the due date, or the working day before.
-function paidOn(due) { let d = due; while (!isWorkingDay(d)) d = addDays(d, -1); return d }
+// Published exceptions beat the general rule. GOV.UK's Christmas 2026 table pays DWP benefits other than
+// Universal Credit on Wed 23 December when due 24 to 28 December. Child Benefit (HMRC) and Universal Credit
+// follow the general rule for these dates. Source: gov.uk/how-to-have-your-benefits-paid, checked 23 Dec 2026.
+const DWP_DATES = { "2026-12-24": [2026, 11, 23], "2026-12-25": [2026, 11, 23], "2026-12-26": [2026, 11, 23], "2026-12-27": [2026, 11, 23], "2026-12-28": [2026, 11, 23] }
+const DWP_KINDS = ["pip", "sp", "aa", "dla", "pc", "ca", "esa", "jsa"]
+function paidOn(due, kind) {
+  const special = DWP_KINDS.includes(kind) && DWP_DATES[key(due)]
+  if (special) return at(...special)
+  let d = due; while (!isWorkingDay(d)) d = addDays(d, -1); return d
+}
 
 // Due dates from `from` (inclusive) to `to` (exclusive).
 // every: 7, 14 or 28 (days, counted from any known payment date) or "month" (same day number each month).
@@ -58,7 +67,7 @@ function dueDates(anchor, every, from, to) {
 
 // A full schedule for one payment: due date, arrival date, whether it came early, and the gap since the last arrival.
 function schedule(anchor, every, from, months = 12, shift = true) {
-  const arrive = shift ? paidOn : (d) => d
+  const arrive = shift ? (d) => paidOn(d, shift) : (d) => d // shift: false, true (general rule) or a benefit id
   const to = at(from.getFullYear(), from.getMonth() + months, from.getDate())
   const usual = every === "month" ? 31 : every
   // start one cycle back so the first gap is known
