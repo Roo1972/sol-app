@@ -249,7 +249,7 @@ const PAY_TYPES = [
   { id: "dla", name: "Disability Living Allowance", every: 28 },
   { id: "pc", name: "Pension Credit", every: 28 },
   { id: "cb", name: "Child Benefit", every: 28 },
-  { id: "ca", name: "Carer's Allowance (paid every 4 weeks)", short: "Carer's Allowance", every: 28 },
+  { id: "ca", name: "Carer's Allowance", every: 28 },
   { id: "esa", name: "Employment and Support Allowance", short: "ESA", every: 14 },
   { id: "jsa", name: "Jobseeker's Allowance", every: 14 },
   { id: "uc", name: "Universal Credit", every: "month" },
@@ -277,7 +277,7 @@ function PaydayPage() {
       if (!r.date) return
       const anchor = new Date(r.date + "T12:00:00"); if (isNaN(anchor)) return
       const t = PAY_TYPES.find(x => x.id === r.type)
-      const every = r.type === "wage" ? (r.freq === "month" ? "month" : Number(r.freq)) : t.every
+      const every = t.every === "month" || r.freq === "month" ? "month" : Number(r.freq)
       const name = t.short || t.name
       const sched = schedule(anchor, every, today, 12, r.type === "wage" ? false : r.type)
       items.push({ id: r.type, name, every, anchor, sched, doubles: every === 28 ? doubleMonths(sched) : [], runs: every === 28 ? solRuns(sched) : [] })
@@ -312,14 +312,15 @@ function PaydayPage() {
         {rows.map((r, i) => (
           <div key={i} style={{ borderBottom: i < rows.length - 1 ? `1px solid ${BD}` : "none", paddingBottom: 14, marginBottom: 14 }}>
             <label style={label} htmlFor={`pt${i}`}>WHAT YOU RECEIVE</label>
-            <select id={`pt${i}`} value={r.type} onChange={e => setRow(i, { type: e.target.value })} style={sel}>
+            <select id={`pt${i}`} value={r.type} onChange={e => { const n = PAY_TYPES.find(t => t.id === e.target.value); setRow(i, { type: n.id, freq: String(n.every || 28) }) }} style={sel}>
               {PAY_TYPES.map(t => <option key={t.id} value={t.id}>{t.name}</option>)}
             </select>
-            {r.type === "wage" && (<>
-              <label style={{ ...label, marginTop: 12 }} htmlFor={`pf${i}`}>HOW OFTEN YOU'RE PAID</label>
+            {r.type !== "uc" && (<>
+              <label style={{ ...label, marginTop: 12 }} htmlFor={`pf${i}`}>HOW OFTEN THE MONEY ARRIVES</label>
               <select id={`pf${i}`} value={r.freq} onChange={e => setRow(i, { freq: e.target.value })} style={sel}>
-                <option value="7">Every week</option><option value="14">Every 2 weeks</option><option value="28">Every 4 weeks</option><option value="month">Monthly, same date</option>
+                <option value="7">Every week</option><option value="14">Every 2 weeks</option><option value="28">Every 4 weeks</option>{r.type === "wage" && <option value="month">Monthly, same date</option>}
               </select>
+              {r.type !== "wage" && <p style={{ ...small, marginTop: 6 }}>{r.type === "aa" ? "GOV.UK gives Attendance Allowance as a weekly amount, but it's usually paid every 4 weeks." : r.type === "ca" ? "You can choose to have Carer's Allowance weekly or every 4 weeks." : r.type === "cb" ? "Usually every 4 weeks. Some people get it weekly, such as single parents." : `Usually every ${PAY_TYPES.find(t => t.id === r.type).every / 7} weeks.`} If you're not sure, check the gap between payments on your bank statement.</p>}
             </>)}
             <label style={{ ...label, marginTop: 12 }} htmlFor={`pd${i}`}>DATE OF YOUR LAST PAYMENT</label>
             <input id={`pd${i}`} type="date" value={r.date} onChange={e => setRow(i, { date: e.target.value })} style={input} />
@@ -327,7 +328,7 @@ function PaydayPage() {
             {rows.length > 1 && <button onClick={() => { setRows(rows.filter((_, j) => j !== i)); setRes(null) }} style={{ background: "none", border: "none", color: M, fontSize: 13, textDecoration: "underline", cursor: "pointer", marginTop: 8, padding: 0 }}>Remove</button>}
           </div>
         ))}
-        {rows.length < 6 && <button onClick={() => setRows([...rows, { type: "uc", date: "", freq: "28" }])} style={{ ...btn, background: "none", color: G, border: `1px solid ${G}`, marginBottom: 12 }}>+ ADD ANOTHER PAYMENT</button>}
+        {rows.length < 6 && <button onClick={() => setRows([...rows, { type: "uc", date: "", freq: "month" }])} style={{ ...btn, background: "none", color: G, border: `1px solid ${G}`, marginBottom: 12 }}>+ ADD ANOTHER PAYMENT</button>}
         {hasWage && hasUC && (<div style={{ marginBottom: 12 }}>
           <label style={label} htmlFor="apstart">START DATE OF ANY UNIVERSAL CREDIT ASSESSMENT PERIOD (OPTIONAL)</label>
           <input id="apstart" type="date" value={apStart} onChange={e => { setApStart(e.target.value); setRes(null) }} style={input} />
@@ -388,10 +389,10 @@ function PaydayPage() {
       <div style={card}>
         <h2 style={h2}>How this works</h2>
         <p style={small}>A planning tool, not benefits advice. Your award letter and your Universal Credit journal are the authority; if they disagree with this page, they are right.</p>
-        <p style={{ ...small, marginTop: 8 }}><strong style={{ color: T }}>How often:</strong> PIP, State Pension, Attendance Allowance, DLA and Pension Credit are usually paid every 4 weeks; ESA and Jobseeker's Allowance every 2 weeks; Universal Credit every month ({src("how", "GOV.UK")}).</p>
+        <p style={{ ...small, marginTop: 8 }}><strong style={{ color: T }}>How often:</strong> PIP, State Pension, Attendance Allowance, DLA, Pension Credit and Child Benefit are usually paid every 4 weeks; ESA and Jobseeker's Allowance every 2 weeks; Carer's Allowance weekly or every 4 weeks; Universal Credit every month ({src("how", "GOV.UK")}). Many amounts are quoted per week even when the money arrives every 4 weeks. If yours arrives on a different pattern, change "How often the money arrives".</p>
         <p style={{ ...small, marginTop: 8 }}><strong style={{ color: T }}>Early payments:</strong> if a payment date falls on a weekend or bank holiday, you're usually paid on the working day before ({src("how", "GOV.UK")}). Christmas 2026 is different: most DWP benefits due on 24, 25 or 28 December are paid on 23 December, and Universal Credit on 24 December. This page uses bank holidays for England and Wales. Wages are shown on their due date, because employers differ.</p>
         <p style={{ ...small, marginTop: 8 }}><strong style={{ color: T }}>Child Benefit</strong> can follow different bank holiday dates: check {src("cb", "HMRC's table")}. <strong style={{ color: T }}>Universal Credit on the 29th, 30th or 31st:</strong> check your journal for short months.</p>
-        <p style={{ ...small, marginTop: 8 }}><strong style={{ color: T }}>Scotland:</strong> PIP has been replaced by Adult Disability Payment, and some bank holidays differ. <strong style={{ color: T }}>Northern Ireland:</strong> Universal Credit is usually paid twice a month, and bank holidays differ.</p>
+        <p style={{ ...small, marginTop: 8 }}><strong style={{ color: T }}>Scotland:</strong> PIP has been replaced by Adult Disability Payment, Universal Credit can be paid twice a month, and some bank holidays differ. <strong style={{ color: T }}>Northern Ireland:</strong> Universal Credit is usually paid twice a month, and bank holidays differ.</p>
         <p style={{ ...small, marginTop: 8 }}>For help with a claim, contact <a href="https://www.citizensadvice.org.uk/benefits/" target="_blank" rel="noopener" style={{ color: G }}>Citizens Advice</a> or <a href="https://www.turn2us.org.uk/" target="_blank" rel="noopener" style={{ color: G }}>Turn2us</a>. Rules checked against GOV.UK on 23 December 2026.</p>
       </div>
       <div style={{ ...card, textAlign: "center" }} className="no-print">
