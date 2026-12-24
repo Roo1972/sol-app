@@ -211,9 +211,9 @@ function ConverterPage() {
       </div>
 
       <div style={card}>
-        <label style={label}>GREGORIAN DATE</label>
-        <input type="date" value={dateStr} onChange={e => setDateStr(e.target.value)} style={input} />
-        <button onClick={convert} style={{ ...btn, marginTop: 12 }}>CONVERT</button>
+        <label style={label}>ORDINARY (GREGORIAN) DATE</label>
+        <DateFields value={dateStr} onChange={v => { setDateStr(v); setResult(null) }} onEnter={convert} min={1583} max={2999} future hint="Any date, past or future." />
+        <button onClick={convert} disabled={!dateStr} style={{ ...btn, marginTop: 4, opacity: dateStr ? 1 : 0.55 }}>CONVERT</button>
       </div>
 
       {result && (
@@ -466,14 +466,13 @@ function Reveal({ result, onDone }) {
 
 // Birthday entry as three plain fields: native date pickers on some phones and browsers
 // open on the current year, so a 1970 birthday was easy to submit as 2026.
-function DateFields({ value, onChange, onEnter }) {
+function DateFields({ value, onChange, onEnter, min = 1900, max = new Date().getFullYear(), future = false, hint = "Day, month and the year you were born." }) {
   const [d0, m0, y0] = value ? [String(+value.slice(8, 10)), String(+value.slice(5, 7)), value.slice(0, 4)] : ["", "", ""]
   const [day, setDay] = useState(d0), [mon, setMon] = useState(m0), [yr, setYr] = useState(y0)
-  const thisYear = new Date().getFullYear()
   const push = (d, m, y) => {
-    if (d && m && /^\d{4}$/.test(y) && +y >= 1900 && +y <= thisYear) {
+    if (d && m && /^\d{4}$/.test(y) && +y >= min && +y <= max) {
       const dt = new Date(+y, +m - 1, +d, 12)
-      if (dt.getDate() === +d && dt <= new Date()) { onChange(`${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`); return }
+      if (dt.getDate() === +d && (future || dt <= new Date())) { onChange(`${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`); return }
     }
     onChange("")
   }
@@ -495,7 +494,7 @@ function DateFields({ value, onChange, onEnter }) {
       </div>
       <div style={{ fontSize: 13, marginTop: 8, minHeight: 18, color: bad ? "#E08A6B" : M }}>
         {ok ? `You entered ${ok.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}.`
-          : bad ? (+yr > thisYear || +yr < 1900 ? `Enter a year between 1900 and ${thisYear}.` : new Date(+yr, +mon - 1, +day) > new Date() ? "That date hasn't happened yet." : "That date doesn't exist. Check the day and month.") : "Day, month and the year you were born."}
+          : bad ? (+yr > max || +yr < min ? `Enter a year between ${min} and ${max}.` : !future && new Date(+yr, +mon - 1, +day) > new Date() ? "That date hasn't happened yet." : "That date doesn't exist. Check the day and month.") : hint}
       </div>
     </div>
   )
@@ -891,7 +890,7 @@ function ShopPage() {
         <p style={{ fontStyle: "italic", color: G, fontSize: 15, marginBottom: 10 }}>How an Empire Set the Calendar You Live By</p>
         <p style={{ fontSize: 14, color: T, lineHeight: 1.6 }}>October means eight. It is the tenth month. Nineteen chapters on how the calendar you live by was built, who tried to replace it, and why nobody did. Every claim sourced; every chapter's sources online at <a href="/notes" style={{ color: G }}>sol28.co.uk/notes</a>.</p>
         <p style={{ fontSize: 13, color: M, marginTop: 8 }}>Paperback and Kindle.</p>
-        <button onClick={() => document.getElementById("signup")?.scrollIntoView({ behavior: "smooth", block: "start" })} style={{ ...btn, marginTop: 12 }}>EMAIL ME WHEN THE BOOK IS OUT</button>
+        <button onClick={() => document.getElementById("signup")?.scrollIntoView({ behavior: "smooth", block: "start" })} style={{ ...btn, marginTop: 12 }}>EMAIL ME ABOUT THE BOOK</button>
       </div>
       <div style={{ ...card, marginTop: 16 }}>
         <div style={label}>COMING 2027</div>
@@ -922,7 +921,7 @@ function WaitlistPage({ embedded }) {
       {!embedded && <div style={{ textAlign: "center", marginBottom: 24 }}>
         <div style={tag}>SOL28™</div>
         <h1 style={h1}>Join the Waitlist</h1>
-        <p style={sub}>Be first to know when the book and the first Sol products launch</p>
+        <p style={sub}>Be first to know when the book and the first SOL28 products launch</p>
       </div>}
 
       {!KIT_FORM_ID ? (
@@ -937,7 +936,7 @@ function WaitlistPage({ embedded }) {
           <div style={{ textAlign: "center" }}>
             <div style={{ fontSize: 40, marginBottom: 12 }}>☀️</div>
             <h2 style={h2}>You're on the list</h2>
-            <p style={{ ...sub, lineHeight: 1.6 }}>Thank you for confirming. You'll hear first when the book and the first Sol products launch.</p>
+            <p style={{ ...sub, lineHeight: 1.6 }}>Thank you for confirming. You'll hear first when the book and the first SOL28 products launch.</p>
             <a href="/?go=birthday" style={{ ...btn, display: "block", boxSizing: "border-box", textAlign: "center", textDecoration: "none", marginTop: 16 }}>FIND YOUR TRUE BIRTHDAY</a>
           </div>
         </div>
@@ -986,7 +985,7 @@ function PrivacyPage() {
         <h1 style={h1}>Privacy</h1>
         <p style={sub}>Last updated 28 October 2026</p>
       </div>
-      {sec("Who we are", "Sol (sol28.co.uk) is run by Stephen Rooney in Liverpool, UK. For anything about your data, email hello@sol28.co.uk.")}
+      {sec("Who we are", "SOL28 (sol28.co.uk) is run by Stephen Rooney in Liverpool, UK. For anything about your data, email hello@sol28.co.uk.")}
       {sec("Your dates stay on your device", "Every date you enter — including your birthday — is worked out in your own browser and never sent to us. Shared birthday links contain only your Sol date — never your year of birth. This site uses no cookies and no advertising trackers. We count visits with Vercel Web Analytics, which uses no cookies and stores no personal information, so we can see which pages people read — never who you are.")}
       {sec("The waitlist", "If you join the waitlist we collect your email address and nothing else, and use it only to send you news about Sol, its books and products. We ask for your consent first, and you confirm it from a link we email you. Every email has an unsubscribe link, and you can ask us to delete your address at any time.")}
       {sec("Who handles it", "Waitlist emails are stored and sent by Kit, our email provider, which is based in the United States. The site is served by Vercel, which may keep short-lived technical logs, such as IP addresses, to keep the service running and secure.")}
@@ -1004,8 +1003,8 @@ function TermsPage() {
         <h1 style={h1}>Terms of Sale</h1>
         <p style={sub}>Last updated 12 November 2026 (evening)</p>
       </div>
-      {sec("Who you're buying from", "Sol (sol28.co.uk) is run by Stephen Rooney, a sole trader. Postal address: Level One, Basecamp Liverpool, 49 Jamaica Street, Liverpool L1 0AH, United Kingdom. Email: hello@sol28.co.uk. Payments are taken by our checkout provider; we never see your card details.")}
-      {sec("What you're buying", "Sol products are digital downloads: PDF files you print at home or at a print shop. Each product page says what's included, the paper size and the price. Prices are in pounds sterling. Sol is not VAT-registered, so no VAT is added.")}
+      {sec("Who you're buying from", "SOL28 (sol28.co.uk) is run by Stephen Rooney, a sole trader. Postal address: Level One, Basecamp Liverpool, 49 Jamaica Street, Liverpool L1 0AH, United Kingdom. Email: hello@sol28.co.uk. Payments are taken by our checkout provider; we never see your card details.")}
+      {sec("What you're buying", "SOL28 products are digital downloads: PDF files you print at home or at a print shop. Each product page says what's included, the paper size and the price. Prices are in pounds sterling. SOL28 is not VAT-registered, so no VAT is added.")}
       {sec("Delivery", "Your download link arrives by email straight after payment. If it hasn't arrived within an hour, check your spam folder, then email hello@sol28.co.uk and we'll send it again.")}
       {sec("Your right to cancel", "You normally have 14 days to cancel an online purchase. For digital downloads that right ends once the download starts. Each product page says so directly above the buy button, and buying is how you ask for immediate access and agree to it. Your receipt email confirms this in writing. Until you start the download, you can cancel for a full refund.")}
       {sec("If something's wrong", "Under the Consumer Rights Act 2015, a download must be as described, of satisfactory quality and fit for purpose. If a file is faulty, won't open or isn't what the page described, email hello@sol28.co.uk within 30 days. We'll fix or replace it, and if we can't, we'll refund you. None of this affects your statutory rights.")}
@@ -1070,12 +1069,12 @@ function CertificatePage() {
       <div style={{ ...card, marginBottom: 16 }}>
         <h1 style={{ fontSize: 28, color: W, fontFamily: SERIF, fontWeight: 400, margin: "4px 0 6px" }}>Your True Birthday certificate</h1>
         <p style={{ ...sub, lineHeight: 1.6 }}>Add a name, then print it or save it as a PDF. It's made on your device: nothing you type is sent anywhere. Free while SOL28 is new.</p>
-        <label htmlFor="c-date" style={{ ...label, display: "block", marginTop: 12 }}>DATE OF BIRTH</label>
-        <input id="c-date" type="date" value={dateStr} onChange={e => setDateStr(e.target.value)} style={{ ...input, marginTop: 6 }} />
+        <div style={{ ...label, marginTop: 12 }}>DATE OF BIRTH</div>
+        <DateFields value={dateStr} onChange={setDateStr} />
         <label htmlFor="c-time" style={{ ...label, display: "block", marginTop: 12 }}>TIME OF BIRTH, UK TIME (OPTIONAL)</label>
         <input id="c-time" type="time" value={birthTime} onChange={e => setBirthTime(e.target.value)} style={{ ...input, marginTop: 6 }} />
         <label htmlFor="c-name" style={{ ...label, display: "block", marginTop: 12 }}>NAME ON THE CERTIFICATE</label>
-        <input id="c-name" type="text" maxLength={40} value={name} onChange={e => setName(e.target.value)} placeholder="e.g. Grace Rooney" style={{ ...input, marginTop: 6 }} />
+        <input id="c-name" type="text" maxLength={40} value={name} onChange={e => setName(e.target.value)} placeholder="e.g. Grace Taylor" style={{ ...input, marginTop: 6 }} />
       </div>
       {body}
       {ok && <button onClick={() => window.print()} style={{ ...btn, marginTop: 16 }}>PRINT OR SAVE AS PDF</button>}
@@ -1116,14 +1115,11 @@ export default function App() {
       <div style={wrap}>
         <Page />
         <div style={{ textAlign: "center", padding: "24px 0 8px" }}>
-          <a href="/about" style={{ color: M, fontSize: 13 }}>About</a>
-          <span style={{ color: M, fontSize: 13 }}> · </span>
-          <button onClick={() => go("payday")} style={{ background: "none", border: "none", color: M, fontSize: 13, textDecoration: "underline", cursor: "pointer" }}>Payday Calendar</button>
-          <span style={{ color: M, fontSize: 13 }}> · </span>
-          <button onClick={() => go("privacy")} style={{ background: "none", border: "none", color: M, fontSize: 13, textDecoration: "underline", cursor: "pointer" }}>Privacy</button>
-          <span style={{ color: M, fontSize: 13 }}> · </span>
-          <button onClick={() => go("terms")} style={{ background: "none", border: "none", color: M, fontSize: 13, textDecoration: "underline", cursor: "pointer" }}>Terms of sale</button>
-          <span style={{ color: M, fontSize: 13 }}> · SOL28™ — Time, fixed.</span>
+          <a href="/about" style={{ color: M, fontSize: 13, display: "inline-block", padding: "14px 8px" }}>About</a>
+          <button onClick={() => go("payday")} style={{ background: "none", border: "none", padding: "14px 8px", color: M, fontSize: 13, textDecoration: "underline", cursor: "pointer" }}>Payday Calendar</button>
+          <button onClick={() => go("privacy")} style={{ background: "none", border: "none", padding: "14px 8px", color: M, fontSize: 13, textDecoration: "underline", cursor: "pointer" }}>Privacy</button>
+          <button onClick={() => go("terms")} style={{ background: "none", border: "none", padding: "14px 8px", color: M, fontSize: 13, textDecoration: "underline", cursor: "pointer" }}>Terms of sale</button>
+          <div style={{ color: M, fontSize: 13, marginTop: 4 }}>SOL28™ — Time, fixed.</div>
         </div>
       </div>
       <nav style={{
@@ -1135,7 +1131,6 @@ export default function App() {
           <button key={n.id} onClick={() => go(n.id)} style={navBtn(page === n.id)}>{n.label}</button>
         ))}
       </nav>
-      <div style={{ height: 60 }} />
     </div>
   )
 }

@@ -70,7 +70,7 @@ h1,h2{font-family:Georgia,"Times New Roman",serif;color:var(--white);line-height
 table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--muted);font-size:13px;letter-spacing:1px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}.grid a{display:block;padding:6px 8px;background:var(--card);border-radius:6px;text-decoration:none;font-size:14px}
 .tl{border-left:2px solid var(--gold);margin-left:8px;padding-left:18px}.tl .card{position:relative}.tl .card:before{content:"";position:absolute;left:-27px;top:24px;width:14px;height:14px;border-radius:50%;background:var(--gold)}
-nav.foot{margin-top:32px;font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:14px}`
+nav.foot{margin-top:32px;font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:0 16px}nav.foot a{padding:13px 0}`
 
 function page({ path, title, description, body, image = "default", noindex = false, head = "" }) {
   return `<!doctype html>
@@ -85,7 +85,7 @@ function page({ path, title, description, body, image = "default", noindex = fal
 <meta name="twitter:card" content="summary_large_image">${noindex ? '<meta name="robots" content="noindex">' : ""}${head}
 <meta name="theme-color" content="#1A1A2E"><link rel="icon" href="/icon-192.png"><link rel="manifest" href="/manifest.json">
 <style>${css}</style>
-<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script><script defer src="/_vercel/insights/script.js"></script>
+<script src="/va.js"></script><script defer src="/_vercel/insights/script.js"></script>
 </head><body><main>
 <a class="tag" href="/">SOL28™</a>
 ${body}
@@ -296,7 +296,7 @@ function show(){if(!i.value)return;var p=i.value.split("-"),r=eth(new Date(+p[0]
   urls.push("/ethiopia")
   {
     const body = `<h1>Friday the 13th can't happen in Sol</h1>
-<p class="muted">13 November 2026 is a Friday the 13th, the third this year. Here's why the calendar Sol is built on had thirteen of them a year, and Sol has none.</p>
+<p class="muted">2026 had three Friday the 13ths. 2027 has one, in August. Here's why the calendar Sol is built on had thirteen of them a year, and Sol has none.</p>
 <div class="card"><h2>Cotsworth's calendar: one every month</h2><p>Moses Cotsworth's International Fixed Calendar has thirteen months of exactly 28 days. Every month started on a Sunday, so Sunday the 1st, Sunday the 8th, and then Friday the 13th. Every month. Thirteen a year.</p></div>
 <div class="card"><h2>Our calendar: one to three a year</h2><p>Months of 28 to 31 days push the weekdays around, so the 13th wanders. Every year has at least one Friday the 13th and never more than three: 2026 has three (February, March, November), 2027 has one (August), 2028 has one (October). Over the calendar's full 400-year cycle the 13th falls on a Friday 688 times, more often than on any other weekday.</p></div>
 <div class="card"><h2>Sol: none, ever</h2><p>Sol keeps Cotsworth's thirteen months of 28 days but starts the week on Monday, as the international standard ISO 8601 does. One day's shift: the 13th of every month is a Saturday, every year. Fridays fall on the 5th, 12th, 19th and 26th.</p></div>
@@ -429,7 +429,7 @@ const GARDEN = [
     [9, "Redwings and fieldfares arrive for the winter in October.", S.october, "October begins in the last week of Sol September and runs on into Sol October."],
     [10, "Redwings and fieldfares are arriving for the winter.", S.october, ""],
     [11, "Swallows and house martins have been recorded in November and later, and a few swallows now try to stay the winter. The RSPB links this to warmer winters.", S.octExpert, ""],
-    [12, "Registration for the next Big Garden Birdwatch opens in December.", S.bgbwInfo, "The RSPB has announced that registration for the 2027 Birdwatch opens on 9 December. In Sol that is Sunday 7 December."],
+    [12, "Registration for the RSPB's Big Garden Birdwatch opens in December.", S.bgbwInfo, "The RSPB gave 9 December as the opening day for the 2027 Birdwatch. In Sol that is Sunday 7 December."],
   ]
   let body = `<h1>The birding year in Sol</h1>
 <p>Every Sol month is four identical weeks, so a note you make in week 2 of Sol May lines up day for day with week 2 of Sol May next year. Birders' records become directly comparable, year on year.</p>
