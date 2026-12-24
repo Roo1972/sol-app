@@ -886,7 +886,7 @@ function ShopPage() {
         <a href="/certificate" style={{ ...btnOutline, display: "block", boxSizing: "border-box", textAlign: "center", textDecoration: "none", marginTop: 12 }}>MAKE A CERTIFICATE · FREE</a>
       </div>
       <div style={{ ...goldCard, marginTop: 16 }}>
-        <div style={label}>THE BOOK · OUT MONDAY 1 FEBRUARY 2027</div>
+        <div style={label}>THE BOOK · KINDLE PRE-ORDER 1 FEBRUARY · OUT 6 APRIL 2027</div>
         <h2 style={{ ...h2, marginBottom: 4 }}>Still Ruled by Rome</h2>
         <p style={{ fontStyle: "italic", color: G, fontSize: 15, marginBottom: 10 }}>How an Empire Set the Calendar You Live By</p>
         <p style={{ fontSize: 14, color: T, lineHeight: 1.6 }}>October means eight. It is the tenth month. Nineteen chapters on how the calendar you live by was built, who tried to replace it, and why nobody did. Every claim sourced; every chapter's sources online at <a href="/notes" style={{ color: G }}>sol28.co.uk/notes</a>.</p>
@@ -966,7 +966,7 @@ function WaitlistPage({ embedded }) {
       {!embedded && <div style={{ ...card, marginTop: 16 }}>
         <h2 style={h2}>What's Coming</h2>
         <div style={{ fontSize: 14, color: T, lineHeight: 1.8 }}>
-          <div style={{ marginBottom: 8 }}><span style={gold}>☀ Still Ruled by Rome</span> — the book, out 1 February 2027. How an empire set the calendar you live by.</div>
+          <div style={{ marginBottom: 8 }}><span style={gold}>☀ Still Ruled by Rome</span> — the book, out 6 April 2027 (Kindle pre-orders open 1 February). How an empire set the calendar you live by.</div>
           <div style={{ marginBottom: 8 }}><span style={gold}>☀ Systems We Never Questioned</span> — the companion book on the everyday systems nobody chose.</div>
           <div style={{ marginBottom: 8 }}><span style={gold}>☀ Sol planners and journals</span> — 13 months of 28 days, built for the way Sol works.</div>
           <div><span style={gold}>☀ 28-day challenges</span> — printable workbooks that fit one Sol month exactly.</div>
