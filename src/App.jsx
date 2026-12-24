@@ -830,7 +830,7 @@ function useKitSignup() {
 const GIFT_URL = "/gift/sol-perpetual-calendar.pdf"
 
 // Sign-up shown straight after the True Birthday result: the moment interest is highest.
-function BirthdaySignup({ inline }) {
+function BirthdaySignup({ inline, shop }) {
   const k = useKitSignup()
   const box = inline ? { borderTop: `1px solid ${BD}`, margin: "16px 0", paddingTop: 16, textAlign: "left" } : { ...card, marginTop: 16 }
   if (k.status === "done") return (
@@ -842,8 +842,8 @@ function BirthdaySignup({ inline }) {
   )
   return (
     <div style={box}>
-      <h2 style={{ ...h2, marginBottom: 6, textAlign: inline ? "center" : undefined }}>Free: the Sol calendar on one page</h2>
-      <p style={{ fontSize: 14, color: T, lineHeight: 1.6, marginBottom: 12 }}>Every Sol date on a single printable sheet that never goes out of date. Pop your email in and it's yours, plus first news when the book and shop open.</p>
+      <h2 style={{ ...h2, marginBottom: 6, textAlign: inline ? "center" : undefined }}>{shop ? "Get book news, plus a free SOL28 calendar" : "Free: the SOL28 calendar on one page"}</h2>
+      <p style={{ fontSize: 14, color: T, lineHeight: 1.6, marginBottom: 12 }}>Every Sol date on a single printable sheet that never goes out of date. Pop your email in and it's yours, plus first news when the book and new products are out.</p>
       <input type="email" aria-label="Email address" value={k.email} placeholder="you@example.com" onChange={e => k.setEmail(e.target.value)} onKeyDown={e => { if (e.key === "Enter") k.submit() }} style={input} />
       <button onClick={k.submit} disabled={k.status === "sending"} style={{ ...btn, marginTop: 10 }}>{k.status === "sending" ? "SENDING…" : "SEND ME THE CALENDAR"}</button>
       {k.status === "invalid" && <p style={{ fontSize: 13, color: G, marginTop: 8, textAlign: "center" }}>Please enter a valid email address.</p>}
@@ -890,7 +890,8 @@ function ShopPage() {
         <h2 style={{ ...h2, marginBottom: 4 }}>Still Ruled by Rome</h2>
         <p style={{ fontStyle: "italic", color: G, fontSize: 15, marginBottom: 10 }}>How an Empire Set the Calendar You Live By</p>
         <p style={{ fontSize: 14, color: T, lineHeight: 1.6 }}>October means eight. It is the tenth month. Nineteen chapters on how the calendar you live by was built, who tried to replace it, and why nobody did. Every claim sourced; every chapter's sources online at <a href="/notes" style={{ color: G }}>sol28.co.uk/notes</a>.</p>
-        <p style={{ fontSize: 13, color: M, marginTop: 8 }}>Paperback and Kindle. Join the list below to hear the day it's out.</p>
+        <p style={{ fontSize: 13, color: M, marginTop: 8 }}>Paperback and Kindle.</p>
+        <button onClick={() => document.getElementById("signup")?.scrollIntoView({ behavior: "smooth", block: "start" })} style={{ ...btn, marginTop: 12 }}>EMAIL ME WHEN THE BOOK IS OUT</button>
       </div>
       <div style={{ ...card, marginTop: 16 }}>
         <div style={label}>COMING 2027</div>
@@ -900,9 +901,10 @@ function ShopPage() {
             <p style={{ fontSize: 14, color: T, lineHeight: 1.6 }}>{p.text}</p>
           </div>
         ))}
-        <p style={{ fontSize: 13, color: M, marginTop: 10 }}>Instant PDF downloads, A4, print at home. Join the list below to hear when they are out.</p>
+        <p style={{ fontSize: 13, color: M, marginTop: 10 }}>Instant PDF downloads, A4, print at home.</p>
+        <button onClick={() => document.getElementById("signup")?.scrollIntoView({ behavior: "smooth", block: "start" })} style={{ ...btnOutline, marginTop: 12 }}>EMAIL ME WHEN THESE ARE READY</button>
       </div>
-      <BirthdaySignup />
+      <div id="signup" style={{ scrollMarginTop: 12 }}><BirthdaySignup shop /></div>
       <p style={{ fontSize: 12, color: M, textAlign: "center", marginTop: 12 }}>SOL28™ is the subject of UK trade mark application UK00004474331.</p>
     </div>
   )
