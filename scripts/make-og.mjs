@@ -36,7 +36,7 @@ const html = inner => `<!doctype html><html><head><style>${css}</style></head><b
 
 function card(key) {
   if (key === "default") return html(`
-<div class="l"><div class="tag">SOL</div>
+<div class="l"><div class="tag">SOL28</div>
 <div class="h" style="margin-top:44px">Your birthday,<br><span>the same weekday</span><br>every year.</div>
 <div class="sub">13 months of 28 days. Time, fixed.</div></div>
 <div class="ring"><div class="n">28</div><div class="m">× 13</div></div>
@@ -44,7 +44,7 @@ function card(key) {
   if (key === "year-day" || key === "leap-day") {
     const name = key === "year-day" ? "Year Day" : "Leap Day"
     return html(`
-<div class="l"><div class="tag">SOL</div>
+<div class="l"><div class="tag">SOL28</div>
 <div class="k">My True Birthday is</div>
 <div class="h"><span>${name}</span></div>
 <div class="sub">${key === "year-day" ? "The one day each year that belongs<br>to no week and no month." : "The day that comes once every four years<br>and belongs to no week and no month."}</div></div>
@@ -55,7 +55,7 @@ function card(key) {
   const mi = IFC_MONTHS.findIndex(x => x.toLowerCase() === m)
   const day = Number(d), wd = WEEKDAYS[(day - 1) % 7]
   return html(`
-<div class="l"><div class="tag">SOL</div>
+<div class="l"><div class="tag">SOL28</div>
 <div class="k">My True Birthday is</div>
 <div class="h">${wd}<br><span>${day} ${IFC_MONTHS[mi]}</span></div>
 <div class="sub">The same day of the week.<br>Every year. For life.</div></div>

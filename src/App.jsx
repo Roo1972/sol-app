@@ -80,7 +80,7 @@ const goldCard = { ...card, border: `1px solid ${G}`, background: "rgba(212,160,
 const btn = { background: G, color: D, border: "none", borderRadius: 8, padding: "12px 24px", fontSize: 14, fontWeight: 700, cursor: "pointer", letterSpacing: 1, width: "100%" }
 const btnOutline = { ...btn, background: "transparent", color: G, border: `1px solid ${G}` }
 const input = { width: "100%", padding: "12px 16px", fontSize: 16, background: "#15152A", border: `1px solid ${BD}`, borderRadius: 8, color: W, boxSizing: "border-box" }
-const navBtn = (active) => ({ background: active ? G : "transparent", color: active ? D : M, border: "none", padding: "8px 0", fontSize: 12, fontWeight: 700, cursor: "pointer", flex: 1, letterSpacing: 1 })
+const navBtn = (active) => ({ background: active ? G : "transparent", color: active ? D : M, border: "none", padding: "9px 5px", fontSize: 11.5, fontWeight: 700, cursor: "pointer", flex: "1 1 auto", letterSpacing: 0.3, borderRadius: 6, whiteSpace: "nowrap" })
 const label = { fontSize: 12, color: M, letterSpacing: 2, fontWeight: 700, marginBottom: 8, display: "block" }
 const h1 = { fontSize: 26, fontWeight: 700, color: W, marginBottom: 4, fontFamily: SERIF }
 const h2 = { fontSize: 19, fontWeight: 700, color: W, marginBottom: 12, fontFamily: SERIF }
@@ -99,7 +99,7 @@ function HomePage() {
   return (
     <div>
       <div style={{ textAlign: "center", marginBottom: 24 }}>
-        <div style={tag}>SOL</div>
+        <div style={tag}>SOL28™</div>
         <h1 style={{ ...h1, fontSize: 28, marginTop: 8 }}>Today</h1>
       </div>
 
@@ -205,7 +205,7 @@ function ConverterPage() {
   return (
     <div>
       <div style={{ textAlign: "center", marginBottom: 24 }}>
-        <div style={tag}>SOL</div>
+        <div style={tag}>SOL28™</div>
         <h1 style={h1}>Date Converter</h1>
         <p style={sub}>Any date → its Sol equivalent</p>
       </div>
@@ -304,7 +304,7 @@ function PaydayPage() {
     <div>
       <style>{`@media print { * { background: #fff !important; color: #000 !important; border-color: #999 !important } .no-print { display: none !important } }`}</style>
       <div style={{ textAlign: "center", padding: "28px 0 8px" }}>
-        <div style={{ fontSize: 12, color: G, letterSpacing: 4, fontWeight: 700 }}>SOL</div>
+        <div style={{ fontSize: 12, color: G, letterSpacing: 4, fontWeight: 700 }}>SOL28™</div>
         <h1 style={{ fontSize: 30, color: W, fontFamily: SERIF, fontWeight: 400, margin: "8px 0" }}>The Payday Calendar</h1>
         <p style={{ fontSize: 15, color: T, lineHeight: 1.6 }}>Most benefits are paid every four weeks. That's <span style={gold}>13 payments a year</span>, not 12. Enter your last payment and see the year ahead: the early ones, the long waits, and the months with two.</p>
       </div>
@@ -396,7 +396,7 @@ function PaydayPage() {
         <p style={{ ...small, marginTop: 8 }}>For help with a claim, contact <a href="https://www.citizensadvice.org.uk/benefits/" target="_blank" rel="noopener" style={{ color: G }}>Citizens Advice</a> or <a href="https://www.turn2us.org.uk/" target="_blank" rel="noopener" style={{ color: G }}>Turn2us</a>. Rules checked against GOV.UK on 23 December 2026.</p>
       </div>
       <div style={{ ...card, textAlign: "center" }} className="no-print">
-        <p style={{ fontSize: 15, color: T, lineHeight: 1.6 }}>Sol is a calendar of 13 months, each exactly four weeks. The benefits system already pays by it.</p>
+        <p style={{ fontSize: 15, color: T, lineHeight: 1.6 }}>SOL28 is a calendar of 13 months, each exactly 28 days: four weeks. Most benefits are already paid every four weeks.</p>
         <a href="/birthday" style={{ color: G, fontSize: 15 }}>Find your True Birthday in Sol →</a>
       </div>
     </div>
@@ -477,19 +477,19 @@ function DateFields({ value, onChange, onEnter }) {
     }
     onChange("")
   }
-  const sel = { ...input, padding: "12px 8px", appearance: "auto" }
+  const sel = { ...input, width: "auto", flex: "1 1 auto", padding: "14px 10px", appearance: "auto" }
   const ok = value ? new Date(value + "T12:00:00") : null
   const bad = day && mon && yr.length === 4 && !value
   return (
     <div>
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1.6fr 1.2fr", gap: 8 }}>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
         <select aria-label="Day" value={day} onChange={e => { setDay(e.target.value); push(e.target.value, mon, yr) }} style={sel}>
           <option value="">Day</option>{Array.from({ length: 31 }, (_, i) => <option key={i} value={i + 1}>{i + 1}</option>)}
         </select>
         <select aria-label="Month" value={mon} onChange={e => { setMon(e.target.value); push(day, e.target.value, yr) }} style={sel}>
           <option value="">Month</option>{MONTH_NAMES.map((n, i) => <option key={n} value={i + 1}>{n}</option>)}
         </select>
-        <input aria-label="Year" inputMode="numeric" pattern="[0-9]*" maxLength={4} placeholder="Year" value={yr}
+        <input aria-label="Year" inputMode="numeric" pattern="[0-9]*" maxLength={4} size={5} placeholder="Year" value={yr}
           onChange={e => { const v = e.target.value.replace(/\D/g, "").slice(0, 4); setYr(v); push(day, mon, v) }}
           onKeyDown={e => { if (e.key === "Enter" && onEnter) onEnter() }} style={sel} />
       </div>
@@ -616,9 +616,9 @@ function BirthdayPage() {
   return (
     <div>
       <div style={{ textAlign: "center", marginBottom: 24 }}>
-        <div style={tag}>SOL</div>
+        <div style={tag}>SOL28™</div>
         <h1 style={h1}>Your True Birthday</h1>
-        <p style={{ ...sub, fontSize: 15, color: T, lineHeight: 1.6, maxWidth: 420, margin: "8px auto 0" }}>Sol is a calendar of 13 months, each exactly 28 days. Every date falls on the same day of the week, every year. Enter your birthday to see yours.</p>
+        <p style={{ ...sub, fontSize: 15, color: T, lineHeight: 1.6, maxWidth: 420, margin: "8px auto 0" }}>SOL28 is a calendar of 13 months, each exactly 28 days. That's the 28 in the name. Every date falls on the same day of the week, every year. Enter your birthday to see yours.</p>
       </div>
 
       {shared && (
@@ -766,13 +766,13 @@ function HistoryPage() {
     { title: "Britain's 1752 Switch", text: "Britain held out until 1752, 170 years after the reform. By then 11 days had to go: Wednesday 2 September was followed by Thursday 14 September. So that no tax was lost, the tax year was stretched by 11 days and the next one began on 5 April instead of 25 March. In 1800 it moved one more day, to 6 April — where the UK personal tax year still starts.", src: [["The Conversation (2016)", "https://theconversation.com/why-the-uk-tax-year-starts-on-april-6-57247"], ["Tøndering, Calendar FAQ", "https://www.tondering.dk/claus/cal/gregorian.php"]], ch: "5" },
     { title: "The International Fixed Calendar", text: "In the early 1900s Moses Cotsworth proposed 13 months of exactly 28 days. Every month identical. Your birthday on the same weekday every year. One 'Year Day' sits outside the weekly cycle. Kodak ran 13 equal 28-day accounting periods, 1928–1989; employees lived by the Gregorian calendar.", src: [["Cotsworth, The Need of a Rational Almanac", "https://www.canadiana.ca/view/oocihm.80687"], ["Kodak period calendars, 1985–1990 (supplied by Kodak)", "/notes/15"]], ch: "15" },
     { title: "Thirteen Friday the 13ths", text: "In Cotsworth's calendar every month began on a Sunday, so the 13th was always a Friday: thirteen Friday the 13ths a year, guaranteed. Sol keeps his 13 months of 28 days but starts the week on Monday, the international standard. One day's shift, and the 13th becomes a Saturday in every month. Friday the 13th never happens.", src: [["Cotsworth, The Need of a Rational Almanac", "https://www.canadiana.ca/view/oocihm.80687"]], ch: "12" },
-    { title: "Sol — The 13th Month", text: "Sol sits between June and July, around the summer solstice and the longest days of the northern year. Its name is Latin for 'sun', and Sól was the sun personified in Norse myth. Sol is built on Cotsworth's proposal, now more than 120 years old.", src: [["Snorri Sturluson, Prose Edda (Gylfaginning 11–12)", "https://www.sacred-texts.com/neu/pre/index.htm"]], ch: "17" },
+    { title: "Sol — The 13th Month", text: "Sol sits between June and July, around the summer solstice and the longest days of the northern year. Its name is Latin for 'sun', and Sól was the sun personified in Norse myth. SOL28 is built on Cotsworth's proposal, now more than 120 years old.", src: [["Snorri Sturluson, Prose Edda (Gylfaginning 11–12)", "https://www.sacred-texts.com/neu/pre/index.htm"]], ch: "17" },
   ]
 
   return (
     <div>
       <div style={{ textAlign: "center", marginBottom: 24 }}>
-        <div style={tag}>SOL</div>
+        <div style={tag}>SOL28™</div>
         <h1 style={h1}>The History</h1>
         <p style={sub}>How a Roman accident became the world's calendar</p>
       </div>
@@ -865,7 +865,7 @@ function ShopPage() {
     <div>
       <div style={{ textAlign: "center", marginBottom: 20 }}>
         <div style={tag}>SOL28™</div>
-        <h1 style={h1}>The Sol Shop</h1>
+        <h1 style={h1}>The SOL28 Shop</h1>
         <p style={sub}>One poster on sale now, a free certificate, and the book on its way.</p>
       </div>
       <div style={{ ...goldCard, marginTop: 16 }}>
@@ -918,7 +918,7 @@ function WaitlistPage({ embedded }) {
   return (
     <div>
       {!embedded && <div style={{ textAlign: "center", marginBottom: 24 }}>
-        <div style={tag}>SOL</div>
+        <div style={tag}>SOL28™</div>
         <h1 style={h1}>Join the Waitlist</h1>
         <p style={sub}>Be first to know when the book and the first Sol products launch</p>
       </div>}
@@ -980,7 +980,7 @@ function PrivacyPage() {
   return (
     <div>
       <div style={{ textAlign: "center", marginBottom: 24 }}>
-        <div style={tag}>SOL</div>
+        <div style={tag}>SOL28™</div>
         <h1 style={h1}>Privacy</h1>
         <p style={sub}>Last updated 28 October 2026</p>
       </div>
@@ -998,7 +998,7 @@ function TermsPage() {
   return (
     <div>
       <div style={{ textAlign: "center", marginBottom: 24 }}>
-        <div style={tag}>SOL</div>
+        <div style={tag}>SOL28™</div>
         <h1 style={h1}>Terms of Sale</h1>
         <p style={sub}>Last updated 12 November 2026 (evening)</p>
       </div>
@@ -1067,7 +1067,7 @@ function CertificatePage() {
       {body && createPortal(<div id="certprint">{body}</div>, document.body)}
       <div style={{ ...card, marginBottom: 16 }}>
         <h1 style={{ fontSize: 28, color: W, fontFamily: SERIF, fontWeight: 400, margin: "4px 0 6px" }}>Your True Birthday certificate</h1>
-        <p style={{ ...sub, lineHeight: 1.6 }}>Add a name, then print it or save it as a PDF. It's made on your device: nothing you type is sent anywhere. Free while Sol is new.</p>
+        <p style={{ ...sub, lineHeight: 1.6 }}>Add a name, then print it or save it as a PDF. It's made on your device: nothing you type is sent anywhere. Free while SOL28 is new.</p>
         <label htmlFor="c-date" style={{ ...label, display: "block", marginTop: 12 }}>DATE OF BIRTH</label>
         <input id="c-date" type="date" value={dateStr} onChange={e => setDateStr(e.target.value)} style={{ ...input, marginTop: 6 }} />
         <label htmlFor="c-time" style={{ ...label, display: "block", marginTop: 12 }}>TIME OF BIRTH, UK TIME (OPTIONAL)</label>
@@ -1121,13 +1121,13 @@ export default function App() {
           <button onClick={() => go("privacy")} style={{ background: "none", border: "none", color: M, fontSize: 13, textDecoration: "underline", cursor: "pointer" }}>Privacy</button>
           <span style={{ color: M, fontSize: 13 }}> · </span>
           <button onClick={() => go("terms")} style={{ background: "none", border: "none", color: M, fontSize: 13, textDecoration: "underline", cursor: "pointer" }}>Terms of sale</button>
-          <span style={{ color: M, fontSize: 13 }}> · Sol — Time, fixed.</span>
+          <span style={{ color: M, fontSize: 13 }}> · SOL28™ — Time, fixed.</span>
         </div>
       </div>
       <nav style={{
         position: "fixed", bottom: 0, left: 0, right: 0, background: "#15152A",
-        borderTop: `1px solid ${BD}`, display: "flex", padding: "8px 0",
-        justifyContent: "space-around", zIndex: 100
+        borderTop: `1px solid ${BD}`, display: "flex", flexWrap: "wrap", gap: 2, padding: "7px 8px",
+        paddingBottom: "calc(7px + env(safe-area-inset-bottom, 0px))", justifyContent: "center", zIndex: 100
       }}>
         {navItems.map(n => (
           <button key={n.id} onClick={() => go(n.id)} style={navBtn(page === n.id)}>{n.label}</button>

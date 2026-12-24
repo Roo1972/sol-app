@@ -80,17 +80,17 @@ function page({ path, title, description, body, image = "default", noindex = fal
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${SITE}${path}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}">
-<meta property="og:url" content="${SITE}${path}"><meta property="og:type" content="website"><meta property="og:site_name" content="Sol">
+<meta property="og:url" content="${SITE}${path}"><meta property="og:type" content="website"><meta property="og:site_name" content="SOL28">
 <meta property="og:image" content="${SITE}/og/${image}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">${noindex ? '<meta name="robots" content="noindex">' : ""}${head}
 <meta name="theme-color" content="#1A1A2E"><link rel="icon" href="/icon-192.png"><link rel="manifest" href="/manifest.json">
 <style>${css}</style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script><script defer src="/_vercel/insights/script.js"></script>
 </head><body><main>
-<a class="tag" href="/">SOL</a>
+<a class="tag" href="/">SOL28™</a>
 ${body}
 <nav class="foot"><a href="/?go=birthday">Find your True Birthday</a><a href="/dates">Every date</a><a href="/months">The 13 months</a><a href="/lost-days">Lost Days</a><a href="/ethiopia">Ethiopia</a><a href="/china">China</a><a href="/calendar">Sol in your calendar</a><a href="/garden">Gardening</a><a href="/birds">Birdwatching</a><a href="/routine">Routine and autism</a><a href="/payday">Payday Calendar</a><a href="/facts">Facts</a><a href="/teachers">For teachers</a><a href="/about">About</a><a href="/embed">Put Sol on your site</a><a href="/?go=privacy">Privacy</a></nav>
-<p class="muted">Sol — Time, fixed.</p>
+<p class="muted">SOL28™ — Time, fixed.</p>
 </main></body></html>`
 }
 
@@ -120,7 +120,7 @@ for (let m = 0; m < 12; m++) {
       : `${g} in the 13-month calendar is ${label(ord)} in Sol${differs ? ` (${label(lp)} in a leap year)` : ""}. Same weekday every year.`
     const body = `
 <h1>${g} in the 13-month calendar</h1>
-<p class="muted">Sol is a calendar of 13 months of exactly 28 days, plus Year Day. Every date falls on the same weekday every year.</p>
+<p class="muted">SOL28 is a calendar of 13 months of exactly 28 days, plus Year Day. Every date falls on the same weekday every year.</p>
 <div class="card gold">
 <div class="muted">${leapOnly ? "IN A LEAP YEAR (SUCH AS 2028)" : `IN AN ORDINARY YEAR (SUCH AS ${ORD_YEAR})`}</div>
 ${head}
@@ -145,7 +145,7 @@ ${fact ? `<div class="card"><h2>On this date</h2><p>${fact}</p><p class="muted">
     for (let d = 1; d <= days; d++) body += `<a href="/date/${slug(d, m)}">${d} ${G_MONTHS[m].slice(0, 3)}</a>`
     body += `</div>`
   }
-  write("dates.html", page({ path: "/dates", title: "Every date in the 13-month calendar — Sol", description: "Look up any date in Sol, the 13-month calendar of 28-day months: its Sol date and the weekday it falls on every year.", body }))
+  write("dates.html", page({ path: "/dates", title: "Every date in the 13-month calendar — SOL28", description: "Look up any date in Sol, the 13-month calendar of 28-day months: its Sol date and the weekday it falls on every year.", body }))
 }
 
 // ── Month pages
@@ -171,7 +171,7 @@ ${n === 5 ? `<p class="muted">In a leap year, Leap Day follows 28 June and belon
 ${n === 12 ? `<p class="muted">Year Day follows 28 December and belongs to no week.</p>` : ""}</div>
 <div class="card"><table><thead><tr><th>SOL DAY</th><th>WEEKDAY</th><th>ORDINARY CALENDAR</th></tr></thead><tbody>${rows}</tbody></table></div>
 <p class="muted">${n > 0 ? `<a href="/month/${monthSlug(n - 1)}">← ${SOL_MONTHS[n - 1]}</a> · ` : ""}${n < 12 ? `<a href="/month/${monthSlug(n + 1)}">${SOL_MONTHS[n + 1]} →</a>` : ""}</p>`
-  write(`month/${monthSlug(n)}.html`, page({ path, title: `${SOL_MONTHS[n]} in the 13-month calendar — Sol`, description: `${SOL_MONTHS[n]} in Sol runs ${span} in an ordinary year: 28 days, Monday to Sunday, four exact weeks.`, body }))
+  write(`month/${monthSlug(n)}.html`, page({ path, title: `${SOL_MONTHS[n]} in the 13-month calendar — SOL28`, description: `${SOL_MONTHS[n]} in Sol runs ${span} in an ordinary year: 28 days, Monday to Sunday, four exact weeks.`, body }))
   urls.push(path)
 }
 {
@@ -210,7 +210,7 @@ ${n === 12 ? `<p class="muted">Year Day follows 28 December and belongs to no we
   let body = `<h1>Lost Days</h1><p>Seven times the calendar simply skipped — or added — days. Each one was a fix for a system that drifts. Sol is built so it never needs another.</p><div class="tl">`
   for (const [yr, t, txt, src] of events) body += `<div class="card"><div class="muted">${yr}</div><h2>${t}</h2><p>${txt}</p><p class="muted"><a href="${src}" target="_blank" rel="noopener">Source</a></p></div>`
   body += `</div><h2 style="margin-top:2.5rem">And the year that never was</h2><div class="tl"><div class="card"><div class="muted">1 BC → AD 1</div><h2>There is no year 0</h2><p>No days vanished here — a number did. When the 6th-century scholar Dionysius Exiguus began counting years from the birth of Christ, he started at AD 1, and 1 BC sits directly before it. With no year 0, the first century ran from AD 1 to AD 100, which is why the third millennium began on 1 January 2001, not 2000. Astronomers quietly put the missing zero back: in their numbering, year 0 is 1 BC.</p><p class="muted"><a href="https://www.scientificamerican.com/article/when-is-the-beginning-of" target="_blank" rel="noopener">Source</a> · <a href="https://eclipse.gsfc.nasa.gov/SEhelp/dates.html" target="_blank" rel="noopener">Source</a></p></div></div><a class="btn" href="/?go=birthday">FIND YOUR TRUE BIRTHDAY</a>`
-  write("lost-days.html", page({ path: "/lost-days", title: "Lost Days: seven times the calendar skipped — Sol", description: "From Caesar's 445-day year to Greece's 1923 switch: the seven times whole days vanished from the calendar — and the year 0 that never existed.", body }))
+  write("lost-days.html", page({ path: "/lost-days", title: "Lost Days: seven times the calendar skipped — SOL28", description: "From Caesar's 445-day year to Greece's 1923 switch: the seven times whole days vanished from the calendar — and the year 0 that never existed.", body }))
 }
 
 // ── China: the lunisolar calendar whose leap years have 13 months. Dates come from the Unicode calendar data built into Node and browsers (Intl, ca-chinese).
@@ -292,7 +292,7 @@ function eth(dt){var n=Math.floor(Date.UTC(dt.getFullYear(),dt.getMonth(),dt.get
 var t=eth(new Date());document.getElementById("eth-today").innerHTML=t.d+" <span>"+t.m+" "+t.y+"</span>";
 var i=document.getElementById("eth-in"),o=document.getElementById("eth-out");i.value=new Date().toISOString().slice(0,10);
 function show(){if(!i.value)return;var p=i.value.split("-"),r=eth(new Date(+p[0],p[1]-1,+p[2],12));o.innerHTML=r.d+" <span>"+r.m+" "+r.y+"</span>"}i.addEventListener("input",show);show()})()`)
-  write("ethiopia.html", page({ path: "/ethiopia", title: `In Ethiopia it's ${now.year}: the 13-month calendar already in use — Sol`, description: "Ethiopia lives by a 13-month calendar: twelve months of 30 days and a thirteenth of five or six. See today's Ethiopian date and how it compares with Sol.", body }))
+  write("ethiopia.html", page({ path: "/ethiopia", title: `In Ethiopia it's ${now.year}: the 13-month calendar already in use — SOL28`, description: "Ethiopia lives by a 13-month calendar: twelve months of 30 days and a thirteenth of five or six. See today's Ethiopian date and how it compares with Sol.", body }))
   urls.push("/ethiopia")
   {
     const body = `<h1>Friday the 13th can't happen in Sol</h1>
@@ -303,7 +303,7 @@ function show(){if(!i.value)return;var p=i.value.split("-"),r=eth(new Date(+p[0]
 <div class="card"><h2>The fear is younger than you think</h2><p>The first clear record of Friday the 13th as unlucky is from 1869, in Henry Sutherland Edwards's biography of the composer Rossini, who died on Friday 13 November 1868. The story that it began with the arrest of the Knights Templar in 1307 has no support in any document from the time.</p></div>
 <a class="btn" href="/?go=birthday">COUNT THE FRIDAY THE 13THS YOU'VE LIVED THROUGH</a>
 <p class="muted">Sources: <a href="https://earthsky.org/human-world/13-month-calendar-would-mean-13-friday-the-13ths" target="_blank" rel="noopener">EarthSky (2021)</a> · <a href="https://gizmodo.com/why-people-think-friday-the-13th-is-unlucky-1306401570" target="_blank" rel="noopener">Gizmodo</a> · <a href="https://theweek.com/culture-life/behind-the-myth-of-friday-the-13th" target="_blank" rel="noopener">The Week</a> · <a href="https://gutenberg.org/ebooks/45705" target="_blank" rel="noopener">Edwards, The Life of Rossini (1869)</a>. The 400-year count is our own calculation.</p>`
-    write("friday13.html", page({ path: "/friday13", title: "Friday the 13th can't happen in Sol — Sol", description: "The 13-month calendar had a Friday the 13th every month. Sol starts the week on Monday, so it has none. Count the ones you've lived through.", body, image: "friday13" }))
+    write("friday13.html", page({ path: "/friday13", title: "Friday the 13th can't happen in Sol — SOL28", description: "The 13-month calendar had a Friday the 13th every month. Sol starts the week on Monday, so it has none. Count the ones you've lived through.", body, image: "friday13" }))
     urls.push("/friday13")
   }
 }
@@ -395,7 +395,7 @@ const GARDEN = [
   body += `<div class="card"><h2>Year Day</h2><p>The day outside every week and month: no sowing, no jobs. Walk the garden and note what worked.</p></div>
 <div class="card"><h2>Keep a garden record</h2><p>Note the Sol date of your first sowing, first flower and first frost each year. A Sol date is also the day of the year (the 10th of Sol May is day 122), so years line up without a table. The Woodland Trust's <a href="https://naturescalendar.woodlandtrust.org.uk/" target="_blank" rel="noopener">Nature's Calendar</a> collects first-flowering and first-leaf records from gardeners to track how the seasons are shifting.</p></div>
 <a class="btn" href="/?go=birthday">FIND YOUR TRUE BIRTHDAY</a><script src="/js/nowmonth.js" defer></script>`
-  write("garden.html", page({ path: "/garden", title: "The gardening year in 13 months — Sol", description: "What to sow, harvest and do in each of Sol's 13 four-week months, for Liverpool and North West England, with calculated day lengths.", body }))
+  write("garden.html", page({ path: "/garden", title: "The gardening year in 13 months — SOL28", description: "What to sow, harvest and do in each of Sol's 13 four-week months, for Liverpool and North West England, with calculated day lengths.", body }))
   urls.push("/garden")
 }
 
@@ -448,7 +448,7 @@ const GARDEN = [
   body += `<div class="card"><h2>Keep a Sol bird diary</h2><p>Print the <a href="/routine">same-every-month chart</a> and note first sightings by Sol date. Next year, the same square is the same point in the season.</p><p>Worth recording: first chiffchaff, first swallow, first swift, first cuckoo heard, last swallow seen, first redwing. Add your sightings to <a href="https://naturescalendar.woodlandtrust.org.uk/" target="_blank" rel="noopener">Nature's Calendar</a> too, so they help the science.</p><p class="muted">In leap years, add one to the day count for dates after Leap Day, as you would on the ordinary calendar.</p></div>
 <a class="btn" href="/?go=birthday">FIND YOUR TRUE BIRTHDAY</a>`
   body += `<script src="/js/nowmonth.js" defer></script>`
-  write("birds.html", page({ path: "/birds", title: "The birding year in 13 months — Sol", description: "Spring arrivals, the dawn chorus peak and winter visitors placed in Sol's 13 four-week months, with every timing sourced from the RSPB.", body }))
+  write("birds.html", page({ path: "/birds", title: "The birding year in 13 months — SOL28", description: "Spring arrivals, the dawn chorus peak and winter visitors placed in Sol's 13 four-week months, with every timing sourced from the RSPB.", body }))
   urls.push("/birds")
 }
 
@@ -517,22 +517,23 @@ document.getElementById("coming").innerHTML=ev.map(function(e){var dd=Math.round
 urls.push("/payday", "/today", "/convert", "/history", "/shop", "/certificate")
 
 // ── About
-write("about.html", page({ path: "/about", title: "About Sol — who makes it and why", description: "Sol is a 13-month calendar made by one person in Liverpool: 13 months of 28 days, every date on the same weekday, every year.",
-  body: `<h1>About Sol</h1><p class="lead">A calendar where every month is the same four weeks, and your birthday never changes weekday.</p>
+write("about.html", page({ path: "/about", title: "About SOL28 — who makes it and why", description: "SOL28 is a 13-month calendar made by one person in Liverpool: 13 months of 28 days, every date on the same weekday, every year.",
+  body: `<h1>About SOL28</h1><p class="lead">A calendar where every month is the same four weeks, and your birthday never changes weekday.</p>
 <div class="card"><h2>What it is</h2>
-<p>Sol is the International Fixed Calendar: 13 months of 28 days, plus one Year Day that belongs to no week. In leap years there is a Leap Day too. Every month starts on a Monday and ends on a Sunday, so the 13th is always a Saturday and Friday the 13th cannot happen.</p>
-<p>The design is not ours. Moses Cotsworth, who worked for the North Eastern Railway in York, proposed it in the early 1900s. It is in the public domain: nobody owns it. His version started the week on Sunday; Sol starts on Monday, the international standard today. Cotsworth named the thirteenth month, at midsummer, Sol. The name is his, not ours.</p></div>
+<p><strong>The name:</strong> Sol is the thirteenth month, at midsummer. 28 is the number of days in every month. We call the calendar itself Sol for short.</p>
+<p>SOL28 is based on the International Fixed Calendar: 13 months of 28 days, plus one Year Day that belongs to no week. In leap years there is a Leap Day too. Every month starts on a Monday and ends on a Sunday, so the 13th is always a Saturday and Friday the 13th cannot happen.</p>
+<p>The design is not ours. Moses Cotsworth, who worked for the North Eastern Railway in York, proposed it in the early 1900s. It is in the public domain: nobody owns it. His version started the week on Sunday; ours starts on Monday, the international standard today. Cotsworth named the thirteenth month, at midsummer, Sol. The name is his, not ours.</p></div>
 <div class="card"><h2>Who makes it</h2>
-<p>Sol is made by Stephen Rooney in Liverpool. He spent thirty-five years working on holographic head-up displays, the glass that puts flight data in a pilot's line of sight, for aircraft including the F-16 Fighting Falcon, the Eurofighter Typhoon and the F-22 Raptor.</p>
+<p>SOL28 is made by Stephen Rooney in Liverpool. He spent thirty-five years working on holographic head-up displays, the glass that puts flight data in a pilot's line of sight, for aircraft including the F-16 Fighting Falcon, the Eurofighter Typhoon and the F-22 Raptor.</p>
 <p>That work is about showing someone exactly what they need at the moment they need it, with nothing left to work out. A calendar should do the same. The one we all use doesn't: you can't say what weekday a date falls on without looking it up.</p>
-<p>There is no company behind Sol and no investors. It is one person, a website and a book.</p></div>
+<p>There is no company behind SOL28 and no investors. It is one person, a website and a book.</p></div>
 <div class="card"><h2>What we promise</h2>
 <p><strong>We never repeat a myth as fact.</strong> Calendar history is full of good stories that turn out to be untrue. Everything here is checked against a source, and the sources for the book are published in full on the <a href="/notes">notes pages</a>. If you find a mistake, tell us and we will fix it.</p>
 <p><strong>We don't sell your details.</strong> The birthday you type in stays on your device. See the <a href="/?go=privacy">privacy page</a>.</p>
-<p><strong>We are not trying to abolish your calendar.</strong> Sol runs alongside the ordinary one. Use it for a habit, a budget or a birthday and see whether a year that repeats is easier to live in.</p></div>
+<p><strong>We are not trying to abolish your calendar.</strong> SOL28 runs alongside the ordinary one. Use it for a habit, a budget or a birthday and see whether a year that repeats is easier to live in.</p></div>
 <div class="card"><h2>Get in touch</h2>
-<p>Email <a href="mailto:hello@sol28.co.uk">hello@sol28.co.uk</a>. On social media Sol is @sol28official.</p>
-<p class="muted">Sol, Level One, Basecamp Liverpool, 49 Jamaica Street, Liverpool L1 0AH, United Kingdom. SOL28 is the subject of UK trade mark application UK00004474331.</p></div>
+<p>Email <a href="mailto:hello@sol28.co.uk">hello@sol28.co.uk</a>. On social media SOL28 is @sol28official.</p>
+<p class="muted">SOL28, Level One, Basecamp Liverpool, 49 Jamaica Street, Liverpool L1 0AH, United Kingdom. SOL28 is the subject of UK trade mark application UK00004474331.</p></div>
 <a class="btn" href="/?go=birthday">FIND YOUR TRUE BIRTHDAY</a>` }))
 urls.push("/about")
 
@@ -571,7 +572,7 @@ urls.push("/about")
 <li>No. Every 13th is a Saturday, in every month, every year.</li><li>Thirteen months can't be split into four equal quarters of whole months. Businesses that want equal quarters use 13 weeks instead (4 + 4 + 5 weeks).</li><li>Any reasoned answer. Look for months built from whole weeks and a clear rule for spare days.</li></ol></div>
 <script src="/js/teachers.js" defer></script>`
   writeFileSync(join(OUT, "js/teachers.js"), `(function(){var b=document.getElementById("printws");if(b)b.addEventListener("click",function(){window.print()})})();`)
-  write("teachers.html", page({ path: "/teachers", title: "Free calendar maths lesson: design a better calendar — Sol", description: "A free one-hour lesson for ages 9 to 14: why birthdays change weekday, division with remainders, and designing a 13-month calendar. Printable worksheet and answers.", body, head }))
+  write("teachers.html", page({ path: "/teachers", title: "Free calendar maths lesson: design a better calendar — SOL28", description: "A free one-hour lesson for ages 9 to 14: why birthdays change weekday, division with remainders, and designing a 13-month calendar. Printable worksheet and answers.", body, head }))
   urls.push("/teachers")
 }
 
@@ -607,13 +608,13 @@ urls.push("/about")
       src: "Finding aid to the Moses B. Cotsworth papers, University of British Columbia Library, Rare Books and Special Collections.", more: ["/about", "About Sol"] },
   ]
   const list = FACTS.map(f => `<a class="card" href="/facts/${f.slug}" style="display:block;text-decoration:none"><div class="muted">${esc(f.q)}</div><div class="big" style="font-size:20px">${esc(f.a)}</div></a>`).join("")
-  write("facts.html", page({ path: "/facts", title: "Calendar facts, checked — Sol", description: "Short answers to calendar questions, each with its source. Kodak, Friday the 13th, Ethiopia's 13 months and more.",
+  write("facts.html", page({ path: "/facts", title: "Calendar facts, checked — SOL28", description: "Short answers to calendar questions, each with its source. Kodak, Friday the 13th, Ethiopia's 13 months and more.",
     body: `<h1>Calendar facts, checked</h1><p class="lead">One question per page, a short answer and where it comes from. We never repeat a myth as fact.</p>${list}<a class="btn" href="/?go=birthday">FIND YOUR TRUE BIRTHDAY</a>` }))
   urls.push("/facts")
   for (const f of FACTS) {
     const others = FACTS.filter(o => o !== f).slice(0, 8).map(o => `<li><a href="/facts/${o.slug}">${esc(o.q)}</a></li>`).join("")
     const ld = `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: [{ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: `${f.a} ${f.p[0]}` } }] }).replace(/</g, "\\u003c")}</script>`
-    write(`facts/${f.slug}.html`, page({ path: `/facts/${f.slug}`, title: `${f.q} — Sol`, description: `${f.a} ${f.p[0]}`.slice(0, 155), head: ld,
+    write(`facts/${f.slug}.html`, page({ path: `/facts/${f.slug}`, title: `${f.q} — SOL28`, description: `${f.a} ${f.p[0]}`.slice(0, 155), head: ld,
       body: `<p class="muted"><a href="/facts">All facts</a></p><h1>${esc(f.q)}</h1><div class="card gold"><div class="big" style="font-size:24px">${esc(f.a)}</div></div>${f.p.map(x => `<p>${esc(x)}</p>`).join("")}<p class="muted">Source: ${esc(f.src)}</p><a class="btn" href="${f.more[0]}">${esc(f.more[1].toUpperCase())}</a><div class="card"><h2>More facts</h2><ul>${others}</ul></div>` }))
     urls.push(`/facts/${f.slug}`)
   }
@@ -655,10 +656,10 @@ console.log(`Wrote ${urls.length - 1} pages + sitemap`)
   const notes = JSON.parse(readFileSync(new URL("../src/notes.json", import.meta.url), "utf8"))
   const li = s => `<li>${esc(s.cite)}${s.url ? ` <a href="${esc(s.url)}" target="_blank" rel="noopener">Read it&nbsp;↗</a>` : ""}</li>`
   const idx = notes.chapters.map(c => `<li><a href="/notes/${c.n}">${esc(c.title)}</a></li>`).join("")
-  write("notes.html", page({ path: "/notes", title: "Sources and notes — Still Ruled by Rome — Sol", description: "Sources and further reading for every chapter of Still Ruled by Rome, with links to the originals.",
+  write("notes.html", page({ path: "/notes", title: "Sources and notes — Still Ruled by Rome — SOL28", description: "Sources and further reading for every chapter of Still Ruled by Rome, with links to the originals.",
     body: `<a class="card gold" href="/shop" style="display:block;text-decoration:none"><div class="muted">THE BOOK</div><div class="big" style="font-size:22px">Still Ruled by Rome</div><p style="margin:6px 0 0">These are the sources. The story is in the book: how an empire set the calendar you live by. <span style="color:var(--gold);font-weight:700">Get the book →</span></p></a><h1>Sources and notes</h1><p class="lead">${esc(notes.book)}</p><p>${esc(notes.intro)}</p><ol class="plain">${idx}</ol>` }))
   for (const c of notes.chapters) {
-    write(`notes/${c.n}.html`, page({ path: `/notes/${c.n}`, title: `${c.title} — sources — Sol`, description: `Sources and further reading for ${c.title} of Still Ruled by Rome.`,
+    write(`notes/${c.n}.html`, page({ path: `/notes/${c.n}`, title: `${c.title} — sources — SOL28`, description: `Sources and further reading for ${c.title} of Still Ruled by Rome.`,
       body: `<a class="card gold" href="/shop" style="display:block;text-decoration:none"><div class="muted">THE BOOK</div><div class="big" style="font-size:22px">Still Ruled by Rome</div><p style="margin:6px 0 0">These are the sources. The story is in the book: how an empire set the calendar you live by. <span style="color:var(--gold);font-weight:700">Get the book →</span></p></a><p class="muted"><a href="/notes">All chapters</a></p><h1>${esc(c.title)}</h1><p>${esc(notes.intro)}</p><ol>${c.sources.map(li).join("")}</ol>` }))
     urls.push(`/notes/${c.n}`)
   }
